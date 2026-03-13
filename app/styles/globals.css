@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Light mode tokens */
+  --bg-primary: #f3f4f6;          /* light gray background */
+  --bg-secondary: #e5e7eb;        /* slightly darker gray */
+  --bg-card: rgba(255, 255, 255, 0.8);
+  --bg-card-hover: rgba(255, 255, 255, 0.95);
+  --bg-glass: rgba(243, 244, 246, 0.6);
+  --border-color: rgba(0, 0, 0, 0.08);
+  --border-hover: rgba(0, 0, 0, 0.16);
+  --text-primary: #111827;        /* dark gray/blue text */
+  --text-secondary: #374151;      /* medium gray text */
+  --text-muted: #6b7280;          /* muted gray */
+  --accent: #3b82f6;              /* vivid blue for buttons/CTA */
+  --accent-light: rgba(59, 130, 246, 0.08);
+  --accent-glow: rgba(59, 130, 246, 0.2);
+  --tag-bg: rgba(59, 130, 246, 0.08);
+  --tag-text: #3b82f6;
+  --featured-gradient: linear-gradient(135deg, rgba(59, 130, 246, 0.06) 0%, rgba(147, 197, 253, 0.06) 100%);
+}
+
+.dark {
+  /* Dark mode tokens */
+  --bg-primary: #111827;          /* dark blue-gray */
+  --bg-secondary: #1f2937;
+  --bg-card: rgba(31, 41, 55, 0.8);
+  --bg-card-hover: rgba(31, 41, 55, 0.95);
+  --bg-glass: rgba(17, 24, 39, 0.7);
+  --border-color: rgba(255, 255, 255, 0.07);
+  --border-hover: rgba(255, 255, 255, 0.14);
+  --text-primary: #f9fafb;        /* almost white */
+  --text-secondary: #d1d5db;      /* light gray */
+  --text-muted: #9ca3af;          /* muted gray */
+  --accent: #3b82f6;              /* same blue accent */
+  --accent-light: rgba(59, 130, 246, 0.1);
+  --accent-glow: rgba(59, 130, 246, 0.25);
+  --tag-bg: rgba(59, 130, 246, 0.1);
+  --tag-text: #3b82f6;
+  --featured-gradient: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(147, 197, 253, 0.05) 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* Glass card utility */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.glass-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Featured card */
+.featured-card {
+  background: var(--featured-gradient), var(--bg-card);
+  border-color: rgba(200, 98, 42, 0.2);
+}
+
+.dark .featured-card {
+  border-color: rgba(232, 130, 58, 0.2);
+}
+
+/* Header gradient */
+.header-gradient {
+  background: linear-gradient(160deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Accent badge */
+.accent-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* Filter chip */
+.filter-chip {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.filter-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+.filter-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+  box-shadow: 0 2px 8px var(--accent-glow);
+}
+
+/* Search input */
+.search-input {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  transition: all 0.2s ease;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  background: var(--bg-card-hover);
+}
+
+/* Role type badge colors */
+.badge-fulltime { background: rgba(34, 197, 94, 0.12); color: #16a34a; }
+.badge-parttime { background: rgba(99, 102, 241, 0.12); color: #6366f1; }
+.badge-internship { background: rgba(236, 72, 153, 0.12); color: #db2777; }
+.badge-contract { background: rgba(245, 158, 11, 0.12); color: #d97706; }
+.badge-remote { background: rgba(6, 182, 212, 0.12); color: #0891b2; }
+
+.dark .badge-fulltime { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+.dark .badge-parttime { background: rgba(99, 102, 241, 0.15); color: #a5b4fc; }
+.dark .badge-internship { background: rgba(236, 72, 153, 0.15); color: #f472b6; }
+.dark .badge-contract { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+.dark .badge-remote { background: rgba(6, 182, 212, 0.15); color: #22d3ee; }
+
+/* Job list animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.job-card-animate {
+  animation: fadeSlideUp 0.4s ease forwards;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Focus visible outline */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* No results animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.float-anim {
+  animation: float 3s ease-in-out infinite;
+}
